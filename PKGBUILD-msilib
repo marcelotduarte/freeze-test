@@ -5,11 +5,11 @@ _realname=python-msilib
 _pyname="${_realname/-/_}"
 pkgbase="mingw-w64-${_realname}"
 pkgname=("${MINGW_PACKAGE_PREFIX}-${_realname}")
-pkgver=0.7.2
+pkgver=0.7.4
 pkgrel=1
 pkgdesc="Read and write Microsoft Installer files (mingw-w64)"
 arch=('any')
-mingw_arch=('mingw32' 'ucrt64' 'clang64' 'clangarm64')
+mingw_arch=('ucrt64' 'clang64' 'clangarm64')
 url="https://github.com/marcelotduarte/python-msilib/"
 msys2_repository_url='https://github.com/marcelotduarte/python-msilib'
 msys2_references=(
@@ -22,7 +22,6 @@ depends=(
 )
 makedepends=(
   "${MINGW_PACKAGE_PREFIX}-cc"
-  "${MINGW_PACKAGE_PREFIX}-tools"
   "${MINGW_PACKAGE_PREFIX}-python-build"
   "${MINGW_PACKAGE_PREFIX}-python-installer"
   "${MINGW_PACKAGE_PREFIX}-python-setuptools"

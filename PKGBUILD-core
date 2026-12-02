@@ -5,11 +5,11 @@ _realname=freeze-core
 _pyname=${_realname/-/_}
 pkgbase="mingw-w64-python-${_realname}"
 pkgname=("${MINGW_PACKAGE_PREFIX}-python-${_realname}")
-pkgver=0.8.0
+pkgver=0.8.2
 pkgrel=1
 pkgdesc="Core dependency for cx_Freeze (mingw-w64)"
 arch=('any')
-mingw_arch=('mingw32' 'ucrt64' 'clang64' 'clangarm64')
+mingw_arch=('ucrt64' 'clang64' 'clangarm64')
 url="https://github.com/marcelotduarte/freeze-core/"
 msys2_repository_url='https://github.com/marcelotduarte/freeze-core'
 msys2_references=(
@@ -19,32 +19,24 @@ license=('spdx:MIT')
 depends=(
   "${MINGW_PACKAGE_PREFIX}-ca-certificates"
   "${MINGW_PACKAGE_PREFIX}-python"
+  "${MINGW_PACKAGE_PREFIX}-python-cabarchive"
   "${MINGW_PACKAGE_PREFIX}-python-filelock"
+  "${MINGW_PACKAGE_PREFIX}-python-striprtf"
 )
-if [ "${MINGW_ARCH}" != "mingw32" ]; then
-  depends+=(
-    "${MINGW_PACKAGE_PREFIX}-python-cabarchive"
-    "${MINGW_PACKAGE_PREFIX}-python-striprtf"
-    "${MINGW_PACKAGE_PREFIX}-python-cx-logging"
-  )
-fi
 makedepends=(
   "${MINGW_PACKAGE_PREFIX}-cc"
   "${MINGW_PACKAGE_PREFIX}-tools"
   "${MINGW_PACKAGE_PREFIX}-python-build"
   "${MINGW_PACKAGE_PREFIX}-python-installer"
   "${MINGW_PACKAGE_PREFIX}-python-setuptools"
+  "${MINGW_PACKAGE_PREFIX}-python-cx-logging"
 )
 checkdepends=(
   "${MINGW_PACKAGE_PREFIX}-python-coverage"
   "${MINGW_PACKAGE_PREFIX}-python-pip"
   "${MINGW_PACKAGE_PREFIX}-python-pytest"
+  "${MINGW_PACKAGE_PREFIX}-python-cx-freeze"
 )
-if [ "${MINGW_ARCH}" != "mingw32" ]; then
-  checkdepends+=(
-    "${MINGW_PACKAGE_PREFIX}-python-cx-freeze"
-  )
-fi
 options=(!strip)
 if [ "$CI" == "true" ]; then
   pkgver=$(find "${_pyname}-*.tar.gz" | awk -F- '{print $2}' | awk -F.tar.gz '{print $1}')
@@ -98,11 +90,7 @@ check() {
 
   cd "${srcdir}/${_realname}-test"
 
-  if [ "${MINGW_ARCH}" == "mingw32" ]; then
-    coverage run -m pytest tests/test_win*.py
-  else
-    coverage run
-  fi
+  coverage run
   coverage report
 
   pip uninstall "${_realname}" -y --break-system-packages
