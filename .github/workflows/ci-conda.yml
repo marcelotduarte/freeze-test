@@ -153,11 +153,8 @@ jobs:
 
       - name: Install cx_freeze (from dev)
         run: |
-          #conda index ./wheelhouse/cx_freeze
-          #conda install -c ./wheelhouse/cx_freeze cx_freeze -y --no-deps --strict-channel-priority
-          VERSION=$(grep -m1 "^version = " pyproject.toml | awk -F\" '{print $2}')
-          PACKAGE=$(ls ./wheelhouse/cx_freeze/noarch/cx_freeze-$VERSION-*.conda)
-          conda install $PACKAGE --no-deps --yes
+          conda index ./wheelhouse/cx_freeze
+          conda install -c ./wheelhouse/cx_freeze cx_freeze -y --no-deps --strict-channel-priority
 
       - name: Env
         run: env | sort
