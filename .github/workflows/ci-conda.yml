@@ -169,18 +169,14 @@ jobs:
         run: python -c "import platform; print(platform.machine())"
 
       - name: Generate coverage report (stdlib)
-        run: |
-          coverage run -m pytest -nauto --dist=loadfile -rpfEsXx tests/*.py tests/stdlib/*.py
-          if [ $? != 0 ]; then
-            coverage run -m pytest --last-failed --last-failed-no-failures none
-          fi
+        run: >
+          coverage run -m pytest -nauto --dist=loadfile -rpfEsXx tests/*.py tests/stdlib/*.py ||
+          coverage run -m pytest --last-failed --last-failed-no-failures none
 
       - name: Generate coverage report (non-stdlib)
-        run: |
-          coverage run -m pytest -nauto --dist=loadfile -rpfEsXx tests/hooks/*.py
-          if [ $? != 0 ]; then
-            coverage run -m pytest --last-failed --last-failed-no-failures none
-          fi
+        run: >
+          coverage run -m pytest -nauto --dist=loadfile -rpfEsXx tests/hooks/*.py ||
+          coverage run -m pytest --last-failed --last-failed-no-failures none
 
       - name: Upload coverage reports
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
