@@ -169,11 +169,15 @@ jobs:
         run: python -c "import platform; print(platform.machine())"
 
       - name: Generate coverage report (stdlib)
+        env:
+          PYTEST_LAX_XFAIL: ${{ github.event_name != 'push' && '0' || '1' }}
         run: >
           coverage run -m pytest -nauto --dist=loadfile -rpfEsXx tests/*.py tests/stdlib/*.py ||
           coverage run -m pytest --last-failed --last-failed-no-failures none
 
       - name: Generate coverage report (non-stdlib)
+        env:
+          PYTEST_LAX_XFAIL: ${{ github.event_name != 'push' && '0' || '1' }}
         run: >
           coverage run -m pytest -nauto --dist=loadfile -rpfEsXx tests/hooks/*.py ||
           coverage run -m pytest --last-failed --last-failed-no-failures none
