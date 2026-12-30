@@ -127,8 +127,9 @@ jobs:
           fi
           echo "CHANNELS=${CHANNELS}" >> $GITHUB_ENV
 
-      - uses: conda-incubator/setup-miniconda@v4
+      - uses: conda-incubator/setup-miniconda@be893c923ea9cf1cf7cd510fbdde27c7e18cbdcb # v4.1.0
         with:
+          auto-update-conda: true
           python-version: ${{ matrix.python-version }}
           channels: ${{ env.CHANNELS }}
 
